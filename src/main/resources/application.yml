@@ -1,0 +1,89 @@
+spring:
+  application:
+    name: pihu-backend
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:pihu_db}
+    username: ${DB_USER:pihu_user}
+    password: ${DB_PASSWORD:pihu_secret}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  sql:
+    init:
+      mode: never
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+pihu:
+  jwt:
+    secret: ${JWT_SECRET:pihu-super-secret-jwt-key-change-in-production-min-256-bits}
+    expiration: 86400000   # 24 hours
+    refresh-expiration: 604800000  # 7 days
+
+  file:
+    upload-dir: ${UPLOAD_DIR:./uploads/resumes}
+
+  ai-service:
+    base-url: ${AI_SERVICE_URL:http://localhost:8000}
+    timeout: 60
+
+  scheduler:
+    job-search-cron: "0 0 */6 * * *"   # Every 6 hours
+    auto-apply-cron: "0 */15 * * * *"   # Every 15 minutes
+
+  auto-apply:
+    default-delay-hours: 6
+    enabled: true
+
+  match:
+    default-threshold: 70
+
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:3000}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+    tags-sorter: alpha
+
+logging:
+  level:
+    com.pihu: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
